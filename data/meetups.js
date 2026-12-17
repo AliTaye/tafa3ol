@@ -39,6 +39,7 @@ const scheduledMeetups = [
     description: 'ماذا لو كان المستخدم هو الذكاء الاصطناعي؟ كيف سنقدم له تجربة مستخدم أفضل؟',
     status: 'past',
     dateLabel: 'الاثنين 04 / 11',
+    timeLabel: '7:00 مساءً',
     location: 'مكة • سكاي أوفيس',
     cover: 'pics/aiuser-image.jpeg',
     imageAlt: 'غلاف تجربة المستخدم الاصطناعي',
