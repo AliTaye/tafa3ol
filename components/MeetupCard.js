@@ -1,5 +1,5 @@
 import { elementFromHtml, escapeHtml, setExternalLink } from '../js/dom.js';
-import { locationIcon } from './icons.js';
+import { clockIcon, locationIcon } from './icons.js';
 
 const sponsorStyles = {
   sky: 'text-sky-400',
@@ -45,12 +45,15 @@ export function MeetupCard(meetup) {
         <p class="text-ink-600 text-[10px] sm:text-sm leading-relaxed mb-2">${escapeHtml(meetup.description)}</p>
       </div>
     </div>
-    <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-slate-200/80 flex flex-wrap gap-1 items-center justify-between text-xs">
-      <div class="flex items-center gap-1.5 text-ink-600 font-medium text-[9px] sm:text-[11px]">
+    <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-slate-200/80 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between text-ink-600 font-medium text-[9px] sm:text-[11px]">
+      <div class="flex items-center gap-1.5">
         ${locationIcon('text-brand-green')}
         <span class="min-w-0">${escapeHtml(meetup.location)}</span>
       </div>
-      ${meetup.timeLabel ? `<span class="text-ink-600 font-medium text-[9px] sm:text-[11px] whitespace-nowrap">${escapeHtml(meetup.timeLabel)}</span>` : ''}
+      <div class="flex items-center gap-1.5 whitespace-nowrap">
+        ${clockIcon()}
+        <span>${escapeHtml(meetup.timeLabel ?? (upcoming ? 'يُعلن قريبًا' : 'غير متاح'))}</span>
+      </div>
     </div>
   </${tag}>`);
 
