@@ -5,16 +5,15 @@ import { locationIcon } from './icons.js';
 const UPCOMING_TEXTURE = "bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZmZmIj48L3JlY3Q+CjxwYXRoIGQ9Ik0wIDBMOCA4Wk04IDBMMCA4WiIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjEiPjwvcGF0aD4KPC9zdmc+')]";
 
 const sponsorStyles = {
-  sky: { text: 'text-sky-400', icon: 'text-sky-300' },
-  emerald: { text: 'text-emerald-400', icon: 'text-amber-400' },
+  sky: 'text-sky-400',
+  emerald: 'text-emerald-400',
 };
 
 function sponsorBadge(sponsor) {
   if (!sponsor) return '';
   const style = sponsorStyles[sponsor.style] ?? sponsorStyles.sky;
-  return `<span class="hidden sm:flex px-2.5 py-1 rounded-lg bg-slate-800/80 ${style.text} backdrop-blur-md font-medium text-[11px] border border-slate-700/60 items-center gap-1">
+  return `<span class="hidden sm:flex px-2.5 py-1 rounded-lg bg-slate-800/80 ${style} backdrop-blur-md font-medium text-[11px] border border-slate-700/60 items-center gap-1">
     <span>${escapeHtml(sponsor.label)}</span>
-    <span class="${style.icon}">${escapeHtml(sponsor.icon)}</span>
   </span>`;
 }
 
@@ -23,7 +22,7 @@ function upcomingHead(meetup) {
     <div class="absolute inset-0 ${UPCOMING_TEXTURE} opacity-50"></div>
     <div class="absolute top-3.5 inset-x-4 flex items-center justify-between gap-2 text-xs">
       <span class="px-2 sm:px-2.5 py-1 rounded-lg bg-white/90 text-brand-navy backdrop-blur-md font-bold text-[9px] sm:text-[11px] border border-slate-200 flex items-center gap-1 shadow-sm">
-        <span>⏳</span><span>${escapeHtml(meetup.dateLabel ?? 'قريبًا')}</span>
+        <span>${escapeHtml(meetup.dateLabel ?? 'قريبًا')}</span>
       </span>
     </div>
     <div class="absolute bottom-3 inset-x-4 z-10">
@@ -44,7 +43,7 @@ function pastHead(meetup) {
     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/50 to-transparent"></div>
     <div class="absolute top-3.5 inset-x-4 flex items-center justify-between gap-2 text-xs">
       <span class="px-2 sm:px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-200 backdrop-blur-md font-medium text-[9px] sm:text-[11px] border border-slate-700/60 flex items-center gap-1">
-        <span>📅</span><span>${escapeHtml(meetup.dateLabel)}</span>
+        <span>${escapeHtml(meetup.dateLabel)}</span>
       </span>
       ${sponsorBadge(meetup.sponsor)}
     </div>
@@ -68,17 +67,14 @@ export function MeetupCard(meetup) {
     <div>
       ${upcoming ? upcomingHead(meetup) : pastHead(meetup)}
       <div class="p-4 sm:p-5">
-        <p class="text-ink-600 text-[10px] sm:text-sm leading-relaxed mb-2 line-clamp-3">${escapeHtml(meetup.description)}</p>
+        <p class="text-ink-600 text-[10px] sm:text-sm leading-relaxed mb-2">${escapeHtml(meetup.description)}</p>
       </div>
     </div>
     <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t ${upcoming ? 'border-slate-100' : 'border-slate-200/80'} flex items-center justify-between text-xs">
       <div class="flex items-center gap-1.5 ${upcoming ? 'text-ink-500' : 'text-ink-600'} font-medium text-[9px] sm:text-[11px]">
         ${locationIcon(upcoming ? 'text-slate-400' : 'text-brand-green')}
-        <span class="truncate">${escapeHtml(meetup.location)}</span>
+        <span class="min-w-0">${escapeHtml(meetup.location)}</span>
       </div>
-      ${upcoming ? '' : `<div class="flex items-center gap-2">
-        <span class="text-brand-green font-semibold text-[11px] flex items-center gap-0.5"><span>✓</span></span>
-      </div>`}
     </div>
   </${tag}>`);
 

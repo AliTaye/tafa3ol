@@ -6,16 +6,16 @@
  * cover: مسار صورة الغلاف، أو null للخلفية الافتراضية.
  * dateLabel/location: النصوص المعروضة كما هي، وليس مطلوبًا تحديد تاريخ فعلي للقاءات القادمة.
  */
-export const meetups = [
+const scheduledMeetups = [
   {
     id: 5,
-    title: 'اللقاء القادم؟',
-    description: 'نعمل على ترتيب تفاصيل اللقاء القادم. ابقَ بالقرب وشاركنا مقترحاتك في مجتمع الواتساب!',
-    status: 'upcoming',
-    dateLabel: 'قريبًا',
-    location: 'يُحدد لاحقًا',
-    cover: null,
-    imageAlt: '',
+    title: 'تجربة عمل مع أبو بكر عيدروس',
+    description: 'يحاور علي طيب ضيفه حول تجربة العمل في UX/UI، والتحديات في بيئة العمل، وتوظيف الذكاء الاصطناعي، والأدوات والمنهجيات المستخدمة.',
+    status: 'past',
+    dateLabel: '16 ديسمبر، 8 مساءً',
+    location: 'أونلاين عبر Google Meet',
+    cover: 'pics/work-experience-5.jpeg',
+    imageAlt: 'إعلان اللقاء الخامس مع أبو بكر عيدروس والمحاوِر علي طيب',
     coverageUrl: null,
     sponsor: null,
   },
@@ -29,7 +29,7 @@ export const meetups = [
     cover: 'pics/ex-dimes.jpg',
     imageAlt: 'إعلان تجربة سوق',
     coverageUrl: 'https://x.com/tafa3ol_com/status/2125023528240160852',
-    sponsor: { label: 'برعاية سكاي أوفيس', icon: '☁️', style: 'sky' },
+    sponsor: { label: 'برعاية سكاي أوفيس', style: 'sky' },
   },
   {
     id: 3,
@@ -41,7 +41,7 @@ export const meetups = [
     cover: 'pics/aiuser-image.jpeg',
     imageAlt: 'غلاف تجربة المستخدم الاصطناعي',
     coverageUrl: 'https://x.com/tafa3ol_com/status/2119051219658305539',
-    sponsor: { label: 'برعاية سكاي أوفيس', icon: '☁️', style: 'sky' },
+    sponsor: { label: 'برعاية سكاي أوفيس', style: 'sky' },
   },
   {
     id: 2,
@@ -53,7 +53,7 @@ export const meetups = [
     cover: 'pics/Persuasive design pic.jpg',
     imageAlt: 'غلاف التصميم الإقناعي',
     coverageUrl: 'https://x.com/tafa3ol_com/status/2107874249327169679',
-    sponsor: { label: 'برعاية سكاي أوفيس', icon: '☁️', style: 'sky' },
+    sponsor: { label: 'برعاية سكاي أوفيس', style: 'sky' },
   },
   {
     id: 1,
@@ -67,6 +67,21 @@ export const meetups = [
     // الغلاف الأول يستخدم كلاسات Tailwind بدل inline style كما في النسخة الأصلية.
     coverTreatment: 'utility',
     coverageUrl: 'https://x.com/tafa3ol_com/status/2102426083064975491?s=20',
-    sponsor: { label: 'برعاية زد', icon: '✨', style: 'emerald' },
+    sponsor: { label: 'برعاية زد', style: 'emerald' },
   },
 ];
+
+// تبقى التشويقة أول بطاقة، ويُحجز لها الرقم التالي تلقائيًا.
+const teaser = {
+  id: Math.max(0, ...scheduledMeetups.map(({ id }) => id)) + 1,
+  title: 'لقاؤنا الجاي مفاجأة!',
+  description: 'وش تتوقعون موضوع اللقاء؟ خلّوا تخميناتكم في مجتمع الواتساب، وبنكشف التفاصيل قريبًا.',
+  status: 'upcoming',
+  dateLabel: 'قريبًا',
+  location: 'نعلن المكان قريبًا',
+  cover: null,
+  coverageUrl: null,
+  sponsor: null,
+};
+
+export const meetups = [teaser, ...scheduledMeetups];
